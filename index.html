@@ -398,13 +398,10 @@
 
     .about {
       border-bottom: 1px solid var(--ink);
-      display: grid;
-      grid-template-columns: 1fr 520px;
     }
 
     .about-text {
       padding: 56px var(--pad-x) 64px;
-      border-right: 1px solid var(--rule-light);
     }
 
     .about-head {
@@ -441,29 +438,6 @@
     }
 
     .about-text p:last-child { margin-bottom: 0; }
-
-    .about-figure {
-      position: relative;
-      overflow: hidden;
-      background: var(--bg-alt);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 56px var(--pad-x) 64px;
-    }
-
-    .about-figure svg { display: block; max-width: 100%; height: auto; }
-
-    .about-caption {
-      position: absolute;
-      bottom: 20px;
-      left: 24px;
-      right: 24px;
-      font-size: 10px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ink-3);
-    }
 
     /* ---------- contact ---------- */
 
@@ -540,7 +514,6 @@
 
     @media (max-width: 1100px) {
       .work-row { grid-template-columns: 48px 1fr 300px 200px; }
-      .about { grid-template-columns: 1fr 380px; }
     }
 
     @media (max-width: 900px) {
@@ -584,10 +557,6 @@
       .work-id { padding-right: 0; }
       .work-desc { padding-right: 0; }
 
-      .about { grid-template-columns: 1fr; }
-      .about-text { border-right: 0; border-bottom: 1px solid var(--rule-light); }
-      .about-figure { padding: 48px var(--pad-x) 56px; }
-
       .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .contact-cell:nth-child(2n) { border-right: 0; }
       .contact-cell:nth-child(n+3) { border-top: 1px solid var(--rule-light); }
@@ -627,9 +596,6 @@
         padding-left: 0;
       }
       .contact-cell:first-child { border-top: 0; }
-
-      .about-caption { position: static; margin-top: 24px; }
-      .about-figure { flex-direction: column; }
     }
   </style>
 </head>
@@ -806,17 +772,6 @@
       <p>I came to data through metallurgical engineering, and before that, years as a visual artist. Both are disciplines of tolerance and irreversibility — you specify before you cut, and there is no undo. That is the through-line: the work I trust is the work that was measured, and the numbers I publish are the ones I can defend under a follow-up question.</p>
       <p>Today I work across forecasting, NLP and LLM systems, and the pipelines that carry them. The part I find most interesting is not the model — it is what happens when the model is wrong and nothing raises an exception.</p>
       <p>Currently open to remote roles and consulting through AIRA Labs, my applied AI studio. Based in Belo Horizonte, working with distributed teams.</p>
-    </div>
-
-    <div class="about-figure">
-      <svg width="270" height="270" viewBox="0 0 360 360" aria-hidden="true">
-        <circle cx="180" cy="180" r="179" fill="none" stroke="#C9C4BA" stroke-width="1"></circle>
-        <line x1="180" y1="0" x2="180" y2="360" stroke="#C9C4BA" stroke-width="1"></line>
-        <line x1="0" y1="180" x2="360" y2="180" stroke="#C9C4BA" stroke-width="1"></line>
-        <path d="M180 1 A179 179 0 0 1 180 359 Z" class="fill-accent"></path>
-        <circle cx="180" cy="180" r="46" fill="#F2F0EB" stroke="#0A0A0A" stroke-width="1"></circle>
-      </svg>
-      <span class="about-caption">Portrait slot — mark stands in until a photo lands</span>
     </div>
   </section>
 
