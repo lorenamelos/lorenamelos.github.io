@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANP oil production — Lorena Melo</title>
+  <meta name="description" content="Brazil's well-level oil production as an open dataset, an MCP server over it, an agent that checks every number it writes, evals, and a forecasting backtest. Personal project.">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://lorenamelos.github.io/projects/anp/">
+  <meta property="og:title" content="ANP oil production — Lorena Melo">
+  <meta property="og:description" content="An open dataset, an MCP server, an agent with a numeric guardrail, evals and a forecasting backtest over Brazil's well-level oil production.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ANP oil production — Lorena Melo">
+  <meta name="twitter:description" content="An open dataset, an MCP server, an agent with a numeric guardrail, evals and a forecasting backtest over Brazil's well-level oil production.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/site.css">
+
+  <script src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js" defer></script>
+  <script src="../../assets/charts.js" defer></script>
+</head>
+<body>
+<div class="page">
+
+  <nav class="nav">
+    <a class="nav-brand" href="../../">Lorena Melo<span class="bullet"></span></a>
+    <ul class="nav-links">
+      <li><a href="../../#experience">Experience</a></li>
+      <li><a href="../../#work">Work</a></li>
+      <li><a href="../../#stack">Stack</a></li>
+      <li><a href="../../#about">About</a></li>
+      <li><a href="../../#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <p class="crumb"><a href="../../#work">← Selected work</a></p>
+
+  <header class="hero hero-project">
+    <div class="hero-body">
+      <p class="hero-eyebrow">Case study — Personal project, Nov 2026</p>
+      <h1>Brazil's oil production, <em>queryable</em><span class="dot-accent">.</span></h1>
+      <p class="hero-lede">ANP, Brazil's oil regulator, publishes production for every well, but not through an API. I harmonised two decades of it into an open dataset, built an MCP server that lets an LLM answer questions from it, measured those answers with evals, built an agent that checks every number it writes, and backtested forecasts against a naive baseline.</p>
+      <div class="cta-row">
+        <a href="https://github.com/lorenamelos/anp-mcp" class="cta cta-solid">Code on GitHub</a>
+        <a href="https://huggingface.co/datasets/lorenamelos/anp-oil-production" class="cta cta-ghost">Dataset on Hugging Face</a>
+        <a href="https://glama.ai/mcp/servers/lorenamelos/anp-mcp" class="cta cta-ghost">Listed on Glama</a>
+      </div>
+    </div>
+
+    <div class="quad">
+      <div>2,531,549<br><span>well-month rows, 2005-01 to 2026-09</span></div>
+      <div>261 / 261<br><span>months within ±1% of ANP's national series</span></div>
+      <div>5 tools<br><span>read-only, fixed parameterised queries</span></div>
+      <div>62 / 63<br><span>agent answers passed (anp-mcp v3 instrument)</span></div>
+    </div>
+  </header>
+
+  <section class="section" id="problem">
+    <div class="section-head">
+      <h2>The problem</h2>
+      <span class="section-num">(01)</span>
+    </div>
+    <div class="prose">
+      <p>ANP (Agência Nacional do Petróleo) publishes production for every well in Brazil, but not through an API. The history comes as yearly spreadsheet archives whose layout changes over time, with wells, fields and contracts renamed along the way, and the online query sits behind a captcha, so downloads stay manual by design.</p>
+      <p>The data is public. Asking it a simple question (<em>which fields grew the most in the last six months?</em>) still means rebuilding the series first.</p>
+    </div>
+  </section>
+
+  <section class="section" id="dataset">
+    <div class="section-head">
+      <h2>Pipeline &amp; open dataset</h2>
+      <span class="section-num">(02)</span>
+    </div>
+    <div class="prose">
+      <p>A pipeline harmonises both sources into one table: <strong>2,531,549 well-month rows</strong> covering 31,312 wells and 534 fields, from January 2005 to September 2026. Fields that were renamed, merged or split by contract are grouped, so a series does not break when ANP changes a name.</p>
+      <p>The check that matters: the sum of all wells reproduces ANP's official national production <strong>within ±1% in 261 of 261 months</strong>. The worst month is March 2008, at +0.52%. The check covers the national total only; the onshore/offshore split is not part of it and can differ more.</p>
+
+      <figure class="figure">
+        <div id="chart-reconciliation" class="chart" role="img" aria-label="Monthly deviation between the sum of all wells and ANP's national production, January 2005 to September 2026. Every month is within plus or minus 1 percent; the largest deviation is +0.52 percent in March 2008.">
+          Chart not loaded. Every one of the 261 months is within ±1%; the largest deviation is +0.52% (March 2008). Data: <a href="data/national_check.json">national_check.json</a>.
+        </div>
+        <figcaption>Sum of all wells vs ANP's national series: monthly deviation (%), 2005-01 to 2026-09. Shaded band: ±1%. Data: <code>national_check.csv</code> from the dataset, version v2026.09.</figcaption>
+      </figure>
+
+      <p>Data issues are logged and handled rather than smoothed over: for example, 67 contract numbers truncated by Excel at the source, affecting 12,933 rows.</p>
+      <p>The dataset is published on <a href="https://huggingface.co/datasets/lorenamelos/anp-oil-production">Hugging Face</a> under CC BY 4.0, with credit to ANP. It is an independent project, not affiliated with ANP, and not an official source.</p>
+    </div>
+  </section>
+
+  <section class="section" id="anp-mcp">
+    <div class="section-head">
+      <h2>anp-mcp</h2>
+      <span class="section-num">(03)</span>
+    </div>
+    <div class="prose">
+      <p>anp-mcp is an MCP server (the protocol AI assistants use to call external tools) built with the Python MCP SDK and DuckDB. It reads the public dataset from Hugging Face, pinned to one version and cached locally, so answers do not change silently when a new month is published.</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Tool</th><th>What it answers</th></tr></thead>
+          <tbody>
+            <tr><td><code>search_field_groups</code></td><td>Find a field by name, accent-insensitive, including fields inside a group</td></tr>
+            <tr><td><code>field_group_production</code></td><td>Monthly production (bbl/d) and active wells of one field group</td></tr>
+            <tr><td><code>top_changes</code></td><td>Fields that grew or declined the most over the last N months, with the method</td></tr>
+            <tr><td><code>national_reconciliation</code></td><td>The ±1% check above, with what it proves and what it does not</td></tr>
+            <tr><td><code>national_production</code></td><td>ANP's national series by month or year; incomplete years flagged</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Read-only by design: each tool runs a fixed, parameterised query, and none can write files or run arbitrary SQL. The server also sends instructions stating what it does not cover (forecasts, royalties, gas), so the model can say so instead of guessing. It runs on the user's machine over stdio; it is not hosted.</p>
+      <p><a href="https://github.com/lorenamelos/anp-mcp">github.com/lorenamelos/anp-mcp</a> · <a href="https://glama.ai/mcp/servers/lorenamelos/anp-mcp">listed on Glama</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="evals">
+    <div class="section-head">
+      <h2>Evals</h2>
+      <span class="section-num">(04)</span>
+    </div>
+    <div class="prose">
+      <p>21 questions with answers computed from the dataset, each asked 3 times (63 answers), through an MCP client harness that calls Claude through the API. An LLM grader scores each answer and checks where every figure came from. Numbers are compared only within one version of the instrument.</p>
+
+      <figure class="figure">
+        <img src="img/evals_chart.png" width="2300" height="940" loading="lazy" alt="Left: pass rate before and after the server changes, same model: 83% to 95% under the lenient grader, 78% to 90% under the strict grader. Right: Claude Haiku 5.5 passes 87% at US$ 0.0006 per answer; Claude Sonnet 5.5 passes 92% at US$ 0.0128.">
+        <figcaption>From the anp-mcp repository (<a href="https://github.com/lorenamelos/anp-mcp/blob/main/evals/RESULTS.md">evals/RESULTS.md</a>). Cost is the answering model only.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Run</th><th>Instrument</th><th class="num">Pass rate</th><th class="num">Cost per answer</th></tr></thead>
+          <tbody>
+            <tr><td>Server before → after, Sonnet 5.5</td><td>v1, lenient grader</td><td class="num">83% → 95% (52 → 60 / 63)</td><td class="num">—</td></tr>
+            <tr><td>Server before → after, Sonnet 5.5</td><td>v2, strict grader</td><td class="num">78% → 90% (49 → 57 / 63)</td><td class="num">—</td></tr>
+            <tr><td>Claude Sonnet 5.5, improved server</td><td>v3</td><td class="num">92% (58 / 63)</td><td class="num">US$ 0.0128</td></tr>
+            <tr><td>Claude Haiku 5.5, improved server</td><td>v3</td><td class="num">87% (55 / 63)</td><td class="num">US$ 0.0006</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>What the runs showed</h3>
+      <ul>
+        <li><strong>Passing is not being right.</strong> In the baseline, the model answered a question about a renamed field correctly, from its own memory, while the search tool returned nothing. The rubric now requires figures to come from the tools, and the search looks inside field groups.</li>
+        <li><strong>The instrument had bugs too.</strong> A stale expected-tool list, a grader that saw only the first 300 characters of each tool result, and a grader without the server instructions. Each was found from the results, fixed and re-run.</li>
+        <li><strong>The kind of error changed.</strong> Before the server changes, the typical failure was an invented fact. After them, no answer failed for invented data; what remained was mostly arithmetic around a correct headline number.</li>
+        <li><strong>A missing tool costs money.</strong> The question with no national-series tool cost about 6× the average answer, because the model kept searching. Prompt caching later cut the cost per answer by 45%.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="anp-agent">
+    <div class="section-head">
+      <h2>anp-agent</h2>
+      <span class="section-num">(05)</span>
+    </div>
+    <div class="prose">
+      <p>anp-agent is a LangGraph agent that answers questions about Brazilian oil production with anp-mcp as its only data source, pinned to v0.1.0, and Claude Haiku 5.5 as the model. Only one node of the graph calls the LLM; the rest is deterministic code around it.</p>
+      <p>Before an answer is shown, a deterministic check (no LLM) extracts every number and date and looks for each one in that question's tool results. A number with no source sends the draft back once; if it is still there, only that number is replaced with <code>[não confirmado]</code> and listed in the footer. Derived numbers (averages, shares, totals) go through a local calculator whose inputs must themselves come from tool results. Each question has a budget: 6 tool calls, 4 calculator calls, 10 LLM calls and 40,000 tokens.</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>anp-mcp v3 instrument, Claude Haiku 5.5</th><th class="num">Plain harness</th><th class="num">Agent</th></tr></thead>
+          <tbody>
+            <tr><td>Pass rate</td><td class="num">87% (55 / 63)</td><td class="num">98% (62 / 63)</td></tr>
+            <tr><td>Failed for a wrong number</td><td class="num">5</td><td class="num">0</td></tr>
+            <tr><td>Cost per answer (answering model)</td><td class="num">US$ 0.00061</td><td class="num">US$ 0.00068</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The 3 repeats of a question are not independent, so the 7-answer difference reads as a direction, not a measured gain. On its own harder instrument (14 questions: multi-step, refusals, budget stress, a field that does not exist), the agent passed 35 of 42; none of the 7 failures was a wrong number.</p>
+      <p><strong>The limit, stated in the README:</strong> the guardrail checks numbers, not claims. The one failure in the v3 run had every number right and a wrong ranking statement. A wrong entity, a wrong explanation, or a right number attached to the wrong field passes the check, and a wrong number written with few digits can match a real one by chance (79% at one significant digit, 1% at four or more).</p>
+      <p>Command line only; not hosted. <a href="https://github.com/lorenamelos/anp-agent">github.com/lorenamelos/anp-agent</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="forecasting">
+    <div class="section-head">
+      <h2>Forecasting</h2>
+      <span class="section-num">(06)</span>
+    </div>
+    <div class="prose">
+      <p class="lead">One model beat the naive baseline on field groups, with an interval above zero; nothing beat it on the long tail<span class="dot-accent">.</span></p>
+      <p>A rolling-origin backtest replicating ANP's 2-month publication lag: 63 test cut-offs, 8 steps each (2 nowcast + 6 horizon), and 9 models registered before the first run: persistence, ETS, ARIMA, two LightGBM variants, and TimesFM 3.0 and Chronos-2, each with and without covariates. The baseline is persistence (next value = last value). Skill is the error reduction against persistence; positive is better.</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Result</th><th class="num">Skill vs persistence</th><th>95% block-bootstrap interval</th></tr></thead>
+          <tbody>
+            <tr><td>Global LightGBM with life-cycle features, field groups</td><td class="num">+5.4%</td><td>[+0.8%, +8.9%], the only interval fully above zero</td></tr>
+            <tr><td>Same model, pooled across all series</td><td class="num">+0.6%</td><td>crosses zero</td></tr>
+            <tr><td>Long tail ("OTHER FIELDS")</td><td class="num">—</td><td>no model beats persistence</td></tr>
+            <tr><td>Foundation models, zero-shot, pooled</td><td class="num">—</td><td>did not beat persistence</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>In money terms (6-month cumulative absolute error, mean per cut-off, field groups plus OTHER): <strong>R$ 25.3 bn for persistence against R$ 23.9 bn for LightGBM</strong>. Conformal calibration brought the 80% prediction intervals closer to their nominal coverage: the mean |coverage − 80%| fell from 5.5 to 3.1 points.</p>
+      <p>This section publishes metrics only; the forecasting code and reports are in a private repository. TimesFM forecast values are never published (research licence).</p>
+    </div>
+  </section>
+
+  <section class="section" id="next">
+    <div class="section-head">
+      <h2>What's next</h2>
+      <span class="section-num">(07)</span>
+    </div>
+    <div class="prose">
+      <ul>
+        <li><strong>Royalties.</strong> Adding ANP's royalty data to the dataset and a tool to the server. Today no tool covers them, and the server says so.</li>
+        <li><strong>An MLOps track on AWS:</strong> training and serving a national-level forecast (SageMaker, Lambda), rebuilt from the open dataset.</li>
+      </ul>
+      <p><a href="../../#work">← Back to Selected work</a></p>
+    </div>
+  </section>
+
+  <div class="footer">
+    <span>Lorena Melo — Data Scientist &amp; AI Engineer</span>
+    <span>lorenamelos.github.io</span>
+  </div>
+
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var el = document.getElementById('chart-reconciliation');
+    if (!window.Plotly || !window.siteChart) return;
+    var c = window.siteChart;
+
+    fetch('data/national_check.json')
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var worst = 0;
+        d.diff_pct.forEach(function (v, i) { if (Math.abs(v) > Math.abs(d.diff_pct[worst])) worst = i; });
+        var month = new Date(d.period[worst] + '-01T00:00:00')
+          .toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+        var label = month + ': ' + (d.diff_pct[worst] > 0 ? '+' : '') + d.diff_pct[worst].toFixed(2) + '%';
+
+        el.textContent = '';
+        Plotly.newPlot(el, [
+          {
+            x: d.period, y: d.diff_pct, type: 'scatter', mode: 'lines',
+            line: { color: c.token('--ink'), width: 2 },
+            hovertemplate: '%{x|%b %Y}: %{y:+.2f}%<extra></extra>'
+          },
+          {
+            x: [d.period[worst]], y: [d.diff_pct[worst]], type: 'scatter', mode: 'markers',
+            marker: { size: 10, color: c.token('--accent'), line: { color: c.token('--bg'), width: 2 } },
+            hoverinfo: 'skip'
+          }
+        ], c.layout({
+          xaxis: c.axis({ type: 'date', showspikes: true, spikemode: 'across', spikethickness: 1, spikecolor: c.token('--rule'), spikedash: 'solid' }),
+          yaxis: c.axis({ range: [-1.4, 1.4], tickvals: [-1, -0.5, 0, 0.5, 1], ticksuffix: '%' }),
+          shapes: [
+            { type: 'rect', xref: 'paper', x0: 0, x1: 1, y0: -1, y1: 1, fillcolor: c.token('--bg-alt'), line: { width: 0 }, layer: 'below' },
+            { type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 0, y1: 0, line: { color: c.token('--rule'), width: 1 }, layer: 'below' }
+          ],
+          annotations: [{
+            x: d.period[worst], y: d.diff_pct[worst], text: label,
+            showarrow: false, xanchor: 'left', yanchor: 'bottom', xshift: 8, yshift: 4,
+            font: { color: c.token('--ink-2'), size: 11 }
+          }]
+        }), c.config);
+      })
+      .catch(function () { /* keep the text fallback */ });
+  });
+</script>
+</body>
+</html>
