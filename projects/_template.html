@@ -13,6 +13,8 @@
   4. On the homepage, give the project's .work-row the class "has-page", turn
      its .work-title into <a class="work-title work-link" href="projects/<slug>/">
      and add <span class="work-go">Case study →</span> to its .work-tech.
+  5. External links (href="http…") get target="_blank" rel="noopener";
+     internal links, mailto: and the CV PDF stay in the same tab.
 -->
 <html lang="en">
 <head>
@@ -59,8 +61,8 @@
       <h1>{{Headline with one <em>word</em> in italics}}<span class="dot-accent">.</span></h1>
       <p class="hero-lede">{{Two or three sentences: what it is and what was measured.}}</p>
       <div class="cta-row">
-        <a href="{{main link}}" class="cta cta-solid">{{Code on GitHub}}</a>
-        <a href="{{second link}}" class="cta cta-ghost">{{Second link}}</a>
+        <a href="{{main link}}" target="_blank" rel="noopener" class="cta cta-solid">{{Code on GitHub}}</a>
+        <a href="{{second link}}" target="_blank" rel="noopener" class="cta cta-ghost">{{Second link}}</a>
       </div>
     </div>
 

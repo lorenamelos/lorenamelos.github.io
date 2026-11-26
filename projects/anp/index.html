@@ -44,9 +44,9 @@
       <h1>Brazil's oil production, <em>queryable</em><span class="dot-accent">.</span></h1>
       <p class="hero-lede">ANP, Brazil's oil regulator, publishes production for every well, but not through an API. I harmonised two decades of it into an open dataset, built an MCP server that lets an LLM answer questions from it, measured those answers with evals, built an agent that checks every number it writes, and backtested forecasts against a naive baseline.</p>
       <div class="cta-row">
-        <a href="https://github.com/lorenamelos/anp-mcp" class="cta cta-solid">Code on GitHub</a>
-        <a href="https://huggingface.co/datasets/lorenamelos/anp-oil-production" class="cta cta-ghost">Dataset on Hugging Face</a>
-        <a href="https://glama.ai/mcp/servers/lorenamelos/anp-mcp" class="cta cta-ghost">Listed on Glama</a>
+        <a href="https://github.com/lorenamelos/anp-mcp" target="_blank" rel="noopener" class="cta cta-solid">Code on GitHub</a>
+        <a href="https://huggingface.co/datasets/lorenamelos/anp-oil-production" target="_blank" rel="noopener" class="cta cta-ghost">Dataset on Hugging Face</a>
+        <a href="https://glama.ai/mcp/servers/lorenamelos/anp-mcp" target="_blank" rel="noopener" class="cta cta-ghost">Listed on Glama</a>
       </div>
     </div>
 
@@ -86,7 +86,7 @@
       </figure>
 
       <p>Data issues are logged and handled rather than smoothed over: for example, 67 contract numbers truncated by Excel at the source, affecting 12,933 rows.</p>
-      <p>The dataset is published on <a href="https://huggingface.co/datasets/lorenamelos/anp-oil-production">Hugging Face</a> under CC BY 4.0, with credit to ANP. It is an independent project, not affiliated with ANP, and not an official source.</p>
+      <p>The dataset is published on <a href="https://huggingface.co/datasets/lorenamelos/anp-oil-production" target="_blank" rel="noopener">Hugging Face</a> under CC BY 4.0, with credit to ANP. It is an independent project, not affiliated with ANP, and not an official source.</p>
     </div>
   </section>
 
@@ -112,7 +112,7 @@
       </div>
 
       <p>Read-only by design: each tool runs a fixed, parameterised query, and none can write files or run arbitrary SQL. The server also sends instructions stating what it does not cover (forecasts, royalties, gas), so the model can say so instead of guessing. It runs on the user's machine over stdio; it is not hosted.</p>
-      <p><a href="https://github.com/lorenamelos/anp-mcp">github.com/lorenamelos/anp-mcp</a> · <a href="https://glama.ai/mcp/servers/lorenamelos/anp-mcp">listed on Glama</a></p>
+      <p><a href="https://github.com/lorenamelos/anp-mcp" target="_blank" rel="noopener">github.com/lorenamelos/anp-mcp</a> · <a href="https://glama.ai/mcp/servers/lorenamelos/anp-mcp" target="_blank" rel="noopener">listed on Glama</a></p>
     </div>
   </section>
 
@@ -126,7 +126,7 @@
 
       <figure class="figure">
         <img src="img/evals_chart.png" width="2300" height="940" loading="lazy" alt="Left: pass rate before and after the server changes, same model: 83% to 95% under the lenient grader, 78% to 90% under the strict grader. Right: Claude Haiku 5.5 passes 87% at US$ 0.0006 per answer; Claude Sonnet 5.5 passes 92% at US$ 0.0128.">
-        <figcaption>From the anp-mcp repository (<a href="https://github.com/lorenamelos/anp-mcp/blob/main/evals/RESULTS.md">evals/RESULTS.md</a>). Cost is the answering model only.</figcaption>
+        <figcaption>From the anp-mcp repository (<a href="https://github.com/lorenamelos/anp-mcp/blob/main/evals/RESULTS.md" target="_blank" rel="noopener">evals/RESULTS.md</a>). Cost is the answering model only.</figcaption>
       </figure>
 
       <div class="table-wrap">
@@ -173,7 +173,7 @@
 
       <p>The 3 repeats of a question are not independent, so the 7-answer difference reads as a direction, not a measured gain. On its own harder instrument (14 questions: multi-step, refusals, budget stress, a field that does not exist), the agent passed 35 of 42; none of the 7 failures was a wrong number.</p>
       <p><strong>The limit, stated in the README:</strong> the guardrail checks numbers, not claims. The one failure in the v3 run had every number right and a wrong ranking statement. A wrong entity, a wrong explanation, or a right number attached to the wrong field passes the check, and a wrong number written with few digits can match a real one by chance (79% at one significant digit, 1% at four or more).</p>
-      <p>Command line only; not hosted. <a href="https://github.com/lorenamelos/anp-agent">github.com/lorenamelos/anp-agent</a></p>
+      <p>Command line only; not hosted. <a href="https://github.com/lorenamelos/anp-agent" target="_blank" rel="noopener">github.com/lorenamelos/anp-agent</a></p>
     </div>
   </section>
 
