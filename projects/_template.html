@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!--
+  Project page template. Not published: Jekyll skips files that start with "_".
+
+  To add a project:
+  1. Copy this file to projects/<slug>/index.html and replace every {{…}}.
+  2. Keep the ../../ prefixes: they make the page work on GitHub Pages and
+     when opened from disk.
+  3. Charts: keep the two <script> tags in <head>, put the data in
+     projects/<slug>/data/*.json and copy the chart script from
+     projects/anp/index.html. Pages without charts can drop both tags.
+     fetch() needs a local server to preview: python3 -m http.server
+  4. On the homepage, give the project's .work-row the class "has-page", turn
+     its .work-title into <a class="work-title work-link" href="projects/<slug>/">
+     and add <span class="work-go">Case study →</span> to its .work-tech.
+  5. External links (href="http…") get target="_blank" rel="noopener";
+     internal links, mailto: and the CV PDF stay in the same tab.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{Project name}} — Lorena Melo</title>
+  <meta name="description" content="{{One sentence.}}">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://lorenamelos.github.io/projects/{{slug}}/">
+  <meta property="og:title" content="{{Project name}} — Lorena Melo">
+  <meta property="og:description" content="{{One sentence.}}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{Project name}} — Lorena Melo">
+  <meta name="twitter:description" content="{{One sentence.}}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/site.css">
+
+  <script src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js" defer></script>
+  <script src="../../assets/charts.js" defer></script>
+</head>
+<body>
+<div class="page">
+
+  <nav class="nav">
+    <a class="nav-brand" href="../../">Lorena Melo<span class="bullet"></span></a>
+    <ul class="nav-links">
+      <li><a href="../../#experience">Experience</a></li>
+      <li><a href="../../#work">Work</a></li>
+      <li><a href="../../#stack">Stack</a></li>
+      <li><a href="../../#about">About</a></li>
+      <li><a href="../../#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <p class="crumb"><a href="../../#work">← Selected work</a></p>
+
+  <header class="hero hero-project">
+    <div class="hero-body">
+      <p class="hero-eyebrow">Case study — {{Personal project / client work}}, {{Mon YYYY}}</p>
+      <h1>{{Headline with one <em>word</em> in italics}}<span class="dot-accent">.</span></h1>
+      <p class="hero-lede">{{Two or three sentences: what it is and what was measured.}}</p>
+      <div class="cta-row">
+        <a href="{{main link}}" target="_blank" rel="noopener" class="cta cta-solid">{{Code on GitHub}}</a>
+        <a href="{{second link}}" target="_blank" rel="noopener" class="cta cta-ghost">{{Second link}}</a>
+      </div>
+    </div>
+
+    <div class="quad">
+      <div>{{figure}}<br><span>{{what it counts}}</span></div>
+      <div>{{figure}}<br><span>{{what it counts}}</span></div>
+      <div>{{figure}}<br><span>{{what it counts}}</span></div>
+      <div>{{figure}}<br><span>{{what it counts}}</span></div>
+    </div>
+  </header>
+
+  <section class="section" id="{{section-id}}">
+    <div class="section-head">
+      <h2>{{Section title}}</h2>
+      <span class="section-num">(01)</span>
+    </div>
+    <div class="prose">
+      <p>{{Paragraph.}}</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>{{Column}}</th><th class="num">{{Number column}}</th></tr></thead>
+          <tbody>
+            <tr><td>{{Row}}</td><td class="num">{{value}}</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="figure">
+        <div id="chart-{{name}}" class="chart" role="img" aria-label="{{What the chart shows, with the key number.}}">{{Text fallback with the key number.}}</div>
+        <figcaption>{{What is plotted, units, period. Data source and version.}}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="next">
+    <div class="section-head">
+      <h2>What's next</h2>
+      <span class="section-num">(0N)</span>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>{{Planned item, no dates.}}</li>
+      </ul>
+      <p><a href="../../#work">← Back to Selected work</a></p>
+    </div>
+  </section>
+
+  <div class="footer">
+    <span>Lorena Melo — Data Scientist &amp; AI Engineer</span>
+    <span>lorenamelos.github.io</span>
+  </div>
+
+</div>
+</body>
+</html>

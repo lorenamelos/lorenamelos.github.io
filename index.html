@@ -3,635 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lorena Melo — Data Scientist &amp; ML Engineer</title>
-  <meta name="description" content="Data Scientist &amp; ML Engineer. Forecasting, applied ML and LLM systems for BMW Financial Services Canada, Johnson &amp; Johnson LATAM and public health research.">
+  <title>Lorena Melo — Data Scientist &amp; AI Engineer</title>
+  <meta name="description" content="Data Scientist &amp; AI Engineer. Forecasting, applied ML and LLM systems for BMW Financial Services Canada and Johnson &amp; Johnson LATAM (via Zallpy Digital), and for public health research.">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lorenamelos.github.io/">
-  <meta property="og:title" content="Lorena Melo — Data Scientist &amp; ML Engineer">
-  <meta property="og:description" content="I build data and ML pipelines that survive production. Forecasting, applied ML and LLM systems.">
+  <meta property="og:title" content="Lorena Melo — Data Scientist &amp; AI Engineer">
+  <meta property="og:description" content="I build data and ML pipelines you can audit. Forecasting, applied ML and LLM systems.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Lorena Melo — Data Scientist &amp; ML Engineer">
-  <meta name="twitter:description" content="I build data and ML pipelines that survive production. Forecasting, applied ML and LLM systems.">
+  <meta name="twitter:title" content="Lorena Melo — Data Scientist &amp; AI Engineer">
+  <meta name="twitter:description" content="I build data and ML pipelines you can audit. Forecasting, applied ML and LLM systems.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
-  <style>
-    :root {
-      --bg: #FAF9F7;
-      --bg-alt: #F2F0EB;
-      --ink: #0A0A0A;
-      --ink-2: #3D3B37;
-      --ink-3: #9C978D;
-      --rule: #C9C4BA;
-      --rule-light: #E0DCD4;
-      --accent: #F03B24;
-
-      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      --font-serif: 'Instrument Serif', Georgia, serif;
-
-      --pad-x: 40px;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .page {
-      max-width: 1440px;
-      margin: 0 auto;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    a { color: var(--ink); text-decoration: none; }
-    a:hover { color: var(--ink-2); }
-
-    .serif { font-family: var(--font-serif); font-weight: 400; }
-    .dot-accent { color: var(--accent); }
-
-    .label {
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ink-3);
-    }
-
-    /* ---------- nav ---------- */
-
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      padding: 22px var(--pad-x);
-      border-bottom: 1px solid var(--ink);
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 500;
-    }
-
-    .bullet {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      display: block;
-      flex: none;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 30px;
-      flex-wrap: wrap;
-      color: var(--ink-2);
-      list-style: none;
-    }
-
-    .nav-links a { color: var(--ink-2); }
-    .nav-links a:hover { color: var(--ink); }
-
-    /* ---------- hero ---------- */
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid var(--ink);
-    }
-
-    .hero-mark {
-      position: absolute;
-      right: -260px;
-      top: -70px;
-      pointer-events: none;
-    }
-
-    .hero-rule {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 250px;
-      height: 1px;
-      background: var(--rule);
-    }
-
-    .hero-body {
-      position: relative;
-      padding: 96px var(--pad-x) 72px;
-      max-width: 1040px;
-    }
-
-    .hero-eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ink-3);
-      margin-bottom: 34px;
-    }
-
-    .hero h1 {
-      font-family: var(--font-serif);
-      font-weight: 400;
-      font-size: clamp(2.6rem, 7.2vw, 104px);
-      line-height: 0.98;
-      letter-spacing: -0.02em;
-      max-width: 1010px;
-    }
-
-    .hero h1 em { font-style: italic; }
-
-    .hero-lede {
-      margin-top: 38px;
-      font-size: 14px;
-      line-height: 1.8;
-      color: var(--ink-2);
-      max-width: 62ch;
-      text-wrap: pretty;
-    }
-
-    .cta-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 38px;
-    }
-
-    .cta {
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 14px 22px;
-      display: inline-block;
-      border: 1px solid var(--ink);
-    }
-
-    .cta-solid { background: var(--ink); color: var(--bg); }
-    .cta-solid:hover { background: var(--ink-2); border-color: var(--ink-2); color: var(--bg); }
-    .cta-ghost:hover { background: var(--ink); color: var(--bg); }
-
-    /* ---------- shared four-up grid ---------- */
-
-    .quad {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--rule);
-    }
-
-    .quad > * {
-      padding: 16px 24px;
-      border-right: 1px solid var(--rule-light);
-      font-size: 11px;
-    }
-
-    .quad > *:first-child { padding-left: var(--pad-x); }
-    .quad > *:last-child { border-right: 0; }
-    .quad span { color: var(--ink-3); }
-
-    /* ---------- section scaffolding ---------- */
-
-    .section { border-bottom: 1px solid var(--ink); }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 24px;
-      padding: 56px var(--pad-x) 28px;
-    }
-
-    .section-head h2 {
-      font-family: var(--font-serif);
-      font-weight: 400;
-      font-size: clamp(2rem, 4.6vw, 56px);
-      line-height: 1;
-      letter-spacing: -0.015em;
-    }
-
-    .section-num {
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      color: var(--ink-3);
-      flex: none;
-    }
-
-    /* ---------- experience ---------- */
-
-    .xp-row {
-      display: grid;
-      grid-template-columns: 150px 1fr 260px 20px;
-      align-items: start;
-      gap: 0;
-      padding: 24px var(--pad-x);
-      border-top: 1px solid var(--rule-light);
-      font-size: 12px;
-    }
-
-    .xp-row:first-of-type { border-top: 1px solid var(--ink); }
-    .xp-row:last-of-type { padding-bottom: 56px; }
-
-    .xp-when { color: var(--ink-3); }
-    .xp-where { color: var(--ink-2); }
-
-    .xp-main {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-right: 40px;
-    }
-
-    .xp-main.has-detail { gap: 14px; }
-
-    .xp-role {
-      font-family: var(--font-serif);
-      font-size: 26px;
-      line-height: 1.15;
-    }
-
-    .xp-summary,
-    .xp-detail p {
-      color: var(--ink-2);
-      line-height: 1.75;
-      max-width: 70ch;
-    }
-
-    .xp-detail {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-width: 70ch;
-    }
-
-    .xp-detail strong { font-weight: 600; color: var(--ink); }
-
-    .xp-flag { display: flex; justify-content: flex-end; }
-
-    .xp-flag .bullet {
-      width: 9px;
-      height: 9px;
-      margin-top: 6px;
-    }
-
-    .xp-edu {
-      color: var(--ink-2);
-      line-height: 1.9;
-      max-width: 70ch;
-      font-size: 13px;
-    }
-
-    /* ---------- work ---------- */
-
-    .work-row {
-      display: grid;
-      grid-template-columns: 64px 1fr 380px 260px;
-      align-items: start;
-      gap: 0;
-      padding: 22px var(--pad-x);
-      border-top: 1px solid var(--rule-light);
-      font-size: 11px;
-    }
-
-    .work-row:first-of-type { border-top: 1px solid var(--ink); }
-    .work-row:last-of-type { border-bottom: 1px solid var(--rule); }
-
-    .work-num { color: var(--ink-3); padding-top: 8px; }
-
-    .work-id {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding-right: 40px;
-    }
-
-    .work-id svg { flex: none; }
-
-    .work-name {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .work-title {
-      font-family: var(--font-serif);
-      font-size: 28px;
-      line-height: 1.15;
-    }
-
-    .work-metric { color: var(--ink-3); letter-spacing: 0.1em; }
-
-    .work-desc {
-      color: var(--ink-2);
-      line-height: 1.7;
-      padding-right: 32px;
-    }
-
-    .work-tech { color: var(--ink-3); line-height: 1.7; }
-
-    .work-more {
-      padding: 18px var(--pad-x) 56px;
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-2);
-    }
-
-    /* ---------- stack ---------- */
-
-    .stack-head-inner {
-      display: flex;
-      align-items: baseline;
-      gap: 34px;
-      flex-wrap: wrap;
-    }
-
-    .stack-dots { max-width: 100%; height: auto; }
-
-    .stack-grid {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--rule);
-    }
-
-    .stack-col {
-      padding: 26px 24px 56px;
-      border-right: 1px solid var(--rule-light);
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .stack-col:first-child { padding-left: var(--pad-x); }
-    .stack-col:last-child { border-right: 0; }
-
-    .stack-col h3 {
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-3);
-      margin-bottom: 6px;
-    }
-
-    .stack-col span { font-size: 13px; }
-
-    /* ---------- about ---------- */
-
-    .about {
-      border-bottom: 1px solid var(--ink);
-      display: grid;
-      grid-template-columns: 1fr 520px;
-    }
-
-    .about-text {
-      padding: 56px var(--pad-x) 64px;
-      border-right: 1px solid var(--rule-light);
-    }
-
-    .about-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 24px;
-      margin-bottom: 30px;
-    }
-
-    .about-head h2 {
-      font-family: var(--font-serif);
-      font-weight: 400;
-      font-size: clamp(2rem, 4.6vw, 56px);
-      line-height: 1;
-      letter-spacing: -0.015em;
-    }
-
-    .about-quote {
-      font-family: var(--font-serif);
-      font-size: clamp(1.4rem, 2.4vw, 28px);
-      line-height: 1.35;
-      max-width: 40ch;
-      margin-bottom: 24px;
-    }
-
-    .about-text p:not(.about-quote) {
-      font-size: 13px;
-      line-height: 1.85;
-      color: var(--ink-2);
-      max-width: 62ch;
-      text-wrap: pretty;
-      margin-bottom: 16px;
-    }
-
-    .about-text p:last-child { margin-bottom: 0; }
-
-    .about-figure {
-      position: relative;
-      overflow: hidden;
-      background: var(--bg-alt);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 56px var(--pad-x) 64px;
-    }
-
-    .about-figure svg { display: block; max-width: 100%; height: auto; }
-
-    .about-caption {
-      position: absolute;
-      bottom: 20px;
-      left: 24px;
-      right: 24px;
-      font-size: 10px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ink-3);
-    }
-
-    /* ---------- contact ---------- */
-
-    .contact { position: relative; overflow: hidden; }
-
-    .section-head-rel { position: relative; }
-
-    .fill-accent { fill: var(--accent); }
-
-    .contact-mark {
-      position: absolute;
-      right: -262px;
-      bottom: -60px;
-      pointer-events: none;
-    }
-
-    .contact-body { position: relative; padding: 0 var(--pad-x) 72px; }
-
-    .contact-body h3 {
-      font-family: var(--font-serif);
-      font-weight: 400;
-      font-size: clamp(2.1rem, 5vw, 72px);
-      line-height: 1.02;
-      letter-spacing: -0.02em;
-      max-width: 22ch;
-      margin-bottom: 40px;
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 240px));
-      border-top: 1px solid var(--ink);
-    }
-
-    .contact-cell {
-      padding: 18px 24px;
-      border-right: 1px solid var(--rule-light);
-      font-size: 11px;
-      min-width: 0;
-    }
-
-    .contact-cell:first-child { padding-left: 0; }
-    .contact-cell:last-child { border-right: 0; }
-
-    .contact-cell a {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      margin-top: 7px;
-      word-break: break-word;
-    }
-
-    .contact-key {
-      color: var(--ink-3);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    .footer {
-      position: relative;
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      padding: 16px var(--pad-x);
-      border-top: 1px solid var(--ink);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-3);
-    }
-
-    /* ---------- responsive ---------- */
-
-    @media (max-width: 1100px) {
-      .work-row { grid-template-columns: 48px 1fr 300px 200px; }
-      .about { grid-template-columns: 1fr 380px; }
-    }
-
-    @media (max-width: 900px) {
-      :root { --pad-x: 28px; }
-
-      .hero-body { padding: 72px var(--pad-x) 56px; }
-      .hero-rule { display: none; }
-
-      .quad,
-      .stack-grid { grid-template-columns: repeat(2, 1fr); }
-
-      .quad > *:nth-child(2n) { border-right: 0; }
-      .quad > *:nth-child(n+3) { border-top: 1px solid var(--rule-light); }
-      .quad > *:nth-child(3) { padding-left: var(--pad-x); }
-
-      .stack-col:nth-child(2n) { border-right: 0; }
-      .stack-col:nth-child(n+3) { border-top: 1px solid var(--rule-light); }
-      .stack-col { padding-bottom: 32px; }
-      .stack-col:nth-child(3) { padding-left: var(--pad-x); }
-
-      .xp-row {
-        grid-template-columns: 1fr;
-        gap: 10px;
-        padding-top: 28px;
-        padding-bottom: 28px;
-      }
-
-      .xp-main { padding-right: 0; order: 2; }
-      .xp-when { order: 1; }
-      .xp-where { order: 3; }
-      .xp-flag { display: none; }
-
-      .work-row {
-        grid-template-columns: 1fr;
-        gap: 12px;
-        padding-top: 28px;
-        padding-bottom: 28px;
-      }
-
-      .work-num { padding-top: 0; }
-      .work-id { padding-right: 0; }
-      .work-desc { padding-right: 0; }
-
-      .about { grid-template-columns: 1fr; }
-      .about-text { border-right: 0; border-bottom: 1px solid var(--rule-light); }
-      .about-figure { padding: 48px var(--pad-x) 56px; }
-
-      .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .contact-cell:nth-child(2n) { border-right: 0; }
-      .contact-cell:nth-child(n+3) { border-top: 1px solid var(--rule-light); }
-      .contact-cell:nth-child(3) { padding-left: 0; }
-    }
-
-    @media (max-width: 600px) {
-      :root { --pad-x: 20px; }
-
-      .nav { gap: 14px; }
-      .nav-links { gap: 18px; font-size: 10px; }
-
-      .hero-mark, .contact-mark { opacity: 0.5; }
-
-      .quad,
-      .stack-grid,
-      .contact-grid { grid-template-columns: 1fr; }
-
-      .quad > * {
-        border-right: 0;
-        border-top: 1px solid var(--rule-light);
-        padding-left: var(--pad-x);
-      }
-      .quad > *:first-child { border-top: 0; }
-
-      .stack-col {
-        border-right: 0;
-        border-top: 1px solid var(--rule-light);
-        padding-left: var(--pad-x);
-        padding-bottom: 26px;
-      }
-      .stack-col:first-child { border-top: 0; }
-
-      .contact-cell {
-        border-right: 0;
-        border-top: 1px solid var(--rule-light);
-        padding-left: 0;
-      }
-      .contact-cell:first-child { border-top: 0; }
-
-      .about-caption { position: static; margin-top: 24px; }
-      .about-figure { flex-direction: column; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <div class="page">
@@ -655,9 +42,9 @@
     <div class="hero-rule"></div>
 
     <div class="hero-body">
-      <p class="hero-eyebrow">Data Scientist &amp; ML Engineer — Belo Horizonte, working remotely</p>
-      <h1>I build data and ML pipelines that <em>survive</em> production<span class="dot-accent">.</span></h1>
-      <p class="hero-lede">Forecasting, applied ML and LLM systems for BMW Financial Services Canada, Johnson &amp; Johnson LATAM and public health research — plus the warehouse modelling and orchestration underneath them. Before data, metallurgical engineering: a discipline of tolerance, specification and failure analysis. It shows up in how the work gets done.</p>
+      <p class="hero-eyebrow">Data Scientist &amp; AI Engineer — Belo Horizonte, working remotely</p>
+      <h1>I build data and ML pipelines you can <em>audit</em><span class="dot-accent">.</span></h1>
+      <p class="hero-lede">Forecasting, applied ML and LLM systems for BMW Financial Services Canada and Johnson &amp; Johnson LATAM (via Zallpy Digital), and for public health research — plus the warehouse modelling and orchestration underneath them. Before data, metallurgical engineering: a discipline of tolerance, specification and failure analysis. It shows up in how the work gets done.</p>
       <div class="cta-row">
         <a href="#contact" class="cta cta-solid">Work with me</a>
         <a href="#work" class="cta cta-ghost">Selected work</a>
@@ -679,12 +66,11 @@
     </div>
 
     <div class="xp-row">
-      <span class="xp-when">2024 — 2026</span>
+      <span class="xp-when">Jan — Aug 2026</span>
       <div class="xp-main has-detail">
-        <span class="xp-role">Data Scientist</span>
-        <p class="xp-summary">Allocated to BMW Financial Services Canada and Johnson &amp; Johnson LATAM, then to an internal commercial intelligence product.</p>
+        <span class="xp-role">Data Scientist II</span>
+        <p class="xp-summary">Promoted from Data Analyst in January 2026. Allocated to Johnson &amp; Johnson LATAM, then to an internal commercial intelligence product.</p>
         <div class="xp-detail">
-          <p><strong>BMW Financial Services Canada.</strong> Built a production pipeline processing 3,000+ monthly survey comments into 25+ structured attributes — 3,094 comments in ~25 minutes at 92% accuracy against human annotation, replacing partial manual review. Built a three-tier sales forecasting system across ~1,800 retailer-model combinations, orchestrated as a Step Functions state machine with weekly data refresh and monthly retraining promoted to production. Consolidated commercial finance data from on-premise SQL Server into a five-table warehouse asset, cutting query runtime ~60% on 15M+ row datasets.</p>
           <p><strong>Johnson &amp; Johnson LATAM.</strong> Warehouse capacity forecasting across three distribution centres — XGBoost at SKU level, MAE 1.79 bins, WMAPE 6.2% at storage-type level, outperforming a moving-average baseline. Built a Streamlit what-if simulator for scenario planning, with SHAP explainability so any surprising forecast can be audited before a decision.</p>
           <p><strong>Internal product.</strong> Built the classification core of a commercial intelligence system reading sales call transcripts, with structured output validation, per-dimension justification and a pseudonymization pipeline measured as zero-cost in accuracy.</p>
         </div>
@@ -694,10 +80,23 @@
     </div>
 
     <div class="xp-row">
-      <span class="xp-when">2025 — 2026</span>
+      <span class="xp-when">Oct 2024 — Dec 2025</span>
+      <div class="xp-main has-detail">
+        <span class="xp-role">Data Analyst</span>
+        <p class="xp-summary">Allocated to BMW Financial Services Canada.</p>
+        <div class="xp-detail">
+          <p><strong>BMW Financial Services Canada.</strong> Built an end-to-end LLM pipeline extracting 25+ structured attributes from monthly survey comments, validated in the integration environment on a real month of surveys — 3,094 comments in ~25 minutes at 92% accuracy against human annotation, raising feedback coverage from 30% to 100% for that month. Built a three-tier sales forecasting system across ~1,800 retailer-model combinations, orchestrated as a Step Functions state machine with weekly data refresh and monthly retraining promoted to production. Consolidated commercial finance data from on-premise SQL Server into a five-table warehouse asset, rewriting the queries (CTEs, window functions, joins) to cut runtime ~60% on 15M+ row datasets.</p>
+        </div>
+      </div>
+      <span class="xp-where">Zallpy Digital</span>
+      <span></span>
+    </div>
+
+    <div class="xp-row">
+      <span class="xp-when">2025 — Apr 2026</span>
       <div class="xp-main">
         <span class="xp-role">Research Fellow</span>
-        <p class="xp-summary">Longitudinal sentiment analysis of public reviews of Brazil's public health application, using a multilingual transformer pipeline. Published at EnANPAD 2025.</p>
+        <p class="xp-summary">Built a multilingual BERT pipeline (PyTorch, Hugging Face Transformers) for longitudinal sentiment analysis of public reviews of Meu SUS Digital, Brazil's public health application. Also co-authored award-winning research on LLM-based sentiment analysis of public-service app reviews (EnANPAD 2026).</p>
       </div>
       <span class="xp-where">University of Brasília</span>
       <span></span>
@@ -739,27 +138,30 @@
       <span class="section-num">(02)</span>
     </div>
 
-    <div class="work-row">
+    <div class="work-row has-page">
       <span class="work-num">01</span>
       <div class="work-id">
-        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12.5" fill="none" stroke="#0A0A0A" stroke-width="1"></circle><path d="M13 0.5 A12.5 12.5 0 0 1 13 25.5 Z" class="fill-accent"></path></svg>
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12.5" fill="none" stroke="#0A0A0A" stroke-width="1"></circle><path d="M0.5 13 A12.5 12.5 0 0 0 25.5 13 Z" class="fill-accent"></path></svg>
         <span class="work-name">
-          <span class="work-title">Distill</span>
-          <span class="work-metric">3,000+ jobs processed · 72 delivered</span>
+          <a class="work-title work-link" href="projects/anp/">ANP oil production</a>
+          <span class="work-metric">2,531,549 well-months · 261/261 months within ±1%</span>
         </span>
       </div>
-      <p class="work-desc">A personal job assistant. Multi-source ingestion across four ATS APIs, three-layer deduplication, a validated state machine, idempotent scheduled runs.</p>
-      <span class="work-tech">Python · Supabase · GitHub Actions · Claude API</span>
+      <p class="work-desc">Brazil's well-level oil production as an open dataset, an MCP server over it, and an agent that checks every number it writes, measured with evals and backed by a forecasting backtest.</p>
+      <span class="work-tech">Python · DuckDB · MCP · LangGraph · Claude API · Hugging Face<br><span class="work-go">Case study →</span></span>
     </div>
 
     <div class="work-row">
       <span class="work-num">02</span>
       <div class="work-id">
-        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="0.5" y="0.5" width="25" height="25" fill="none" stroke="#0A0A0A" stroke-width="1"></rect><path d="M0 26 L26 26 L26 0 Z" class="fill-accent"></path></svg>
-        <span class="work-title">Merchant Social Intelligence Agents</span>
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12.5" fill="none" stroke="#0A0A0A" stroke-width="1"></circle><path d="M13 0.5 A12.5 12.5 0 0 1 13 25.5 Z" class="fill-accent"></path></svg>
+        <span class="work-name">
+          <span class="work-title">Distill</span>
+          <span class="work-metric">3,384 jobs collected · 66 delivered</span>
+        </span>
       </div>
-      <p class="work-desc">Multi-agent system for the CloudWalk technical challenge. Routing rules derived from exploratory analysis of 99 real messages, full test coverage, containerised.</p>
-      <span class="work-tech">LangGraph · Python · Docker</span>
+      <p class="work-desc">A personal job pipeline: four job boards, three-layer deduplication, a validated state machine and idempotent daily runs (March–September 2026), evaluated against my own hand-labelled ground truth.</p>
+      <span class="work-tech">Python · Supabase · GitHub Actions · Claude API</span>
     </div>
 
     <div class="work-row">
@@ -772,7 +174,7 @@
       <span class="work-tech">Python · RAG · embeddings</span>
     </div>
 
-    <p class="work-more"><a href="https://github.com/lorenamelos">All projects on GitHub →</a></p>
+    <p class="work-more"><a href="https://github.com/lorenamelos" target="_blank" rel="noopener">All projects on GitHub →</a></p>
   </section>
 
   <section class="section" id="stack">
@@ -793,15 +195,15 @@
       </div>
       <div class="stack-col">
         <h3>Data &amp; cloud</h3>
-        <span>PySpark</span><span>Databricks</span><span>Delta Lake</span><span>Apache Iceberg</span><span>AWS Glue</span><span>Step Functions</span><span>S3</span><span>Athena</span><span>PostgreSQL</span><span>Supabase</span>
+        <span>PySpark</span><span>Databricks</span><span>Delta Lake</span><span>Apache Iceberg</span><span>AWS Glue</span><span>Step Functions</span><span>S3</span><span>Athena</span><span>PostgreSQL</span><span>DuckDB</span><span>Supabase</span>
       </div>
       <div class="stack-col">
         <h3>ML &amp; LLM</h3>
-        <span>scikit-learn</span><span>XGBoost</span><span>LightGBM</span><span>PyTorch</span><span>Hugging Face</span><span>SHAP</span><span>LangChain</span><span>Claude API</span>
+        <span>scikit-learn</span><span>XGBoost</span><span>LightGBM</span><span>PyTorch</span><span>Hugging Face</span><span>SHAP</span><span>Claude API</span><span>MCP</span><span>LangGraph</span><span>LLM evaluation</span><span>Pinecone</span>
       </div>
       <div class="stack-col">
         <h3>Platform</h3>
-        <span>Docker</span><span>Docker Compose</span><span>GitHub Actions</span><span>Terraform</span><span>Streamlit</span><span>pytest</span>
+        <span>Docker</span><span>Docker Compose</span><span>GitHub Actions</span><span>Terraform</span><span>Streamlit</span><span>Plotly</span><span>pytest</span>
       </div>
     </div>
   </section>
@@ -813,20 +215,9 @@
         <span class="section-num">(04)</span>
       </div>
       <p class="about-quote">Measure rather than assume. One variable at a time. Document what you decided not to do<span class="dot-accent">.</span></p>
-      <p>I came to data through metallurgical engineering, and before that, years as a tattoo artist. Both are disciplines of tolerance and irreversibility — you specify before you cut, and there is no undo. That is the through-line: the work I trust is the work that was measured, and the numbers I publish are the ones I can defend under a follow-up question.</p>
+      <p>I came to data through metallurgical engineering, and before that, years as a visual artist. Both are disciplines of tolerance and irreversibility — you specify before you cut, and there is no undo. That is the through-line: the work I trust is the work that was measured, and the numbers I publish are the ones I can defend under a follow-up question.</p>
       <p>Today I work across forecasting, NLP and LLM systems, and the pipelines that carry them. The part I find most interesting is not the model — it is what happens when the model is wrong and nothing raises an exception.</p>
       <p>Currently open to remote roles and consulting through AIRA Labs, my applied AI studio. Based in Belo Horizonte, working with distributed teams.</p>
-    </div>
-
-    <div class="about-figure">
-      <svg width="270" height="270" viewBox="0 0 360 360" aria-hidden="true">
-        <circle cx="180" cy="180" r="179" fill="none" stroke="#C9C4BA" stroke-width="1"></circle>
-        <line x1="180" y1="0" x2="180" y2="360" stroke="#C9C4BA" stroke-width="1"></line>
-        <line x1="0" y1="180" x2="360" y2="180" stroke="#C9C4BA" stroke-width="1"></line>
-        <path d="M180 1 A179 179 0 0 1 180 359 Z" class="fill-accent"></path>
-        <circle cx="180" cy="180" r="46" fill="#F2F0EB" stroke="#0A0A0A" stroke-width="1"></circle>
-      </svg>
-      <span class="about-caption">Portrait slot — mark stands in until a photo lands</span>
     </div>
   </section>
 
@@ -850,11 +241,11 @@
         </div>
         <div class="contact-cell">
           <span class="contact-key">LinkedIn</span><br>
-          <a href="https://www.linkedin.com/in/lorenameloengr/">/in/lorenameloengr</a>
+          <a href="https://www.linkedin.com/in/lorenameloengr/" target="_blank" rel="noopener">/in/lorenameloengr</a>
         </div>
         <div class="contact-cell">
           <span class="contact-key">GitHub</span><br>
-          <a href="https://github.com/lorenamelos">/lorenamelos</a>
+          <a href="https://github.com/lorenamelos" target="_blank" rel="noopener">/lorenamelos</a>
         </div>
         <div class="contact-cell">
           <span class="contact-key">Résumé</span><br>
@@ -864,7 +255,7 @@
     </div>
 
     <div class="footer">
-      <span>Lorena Melo — Data Scientist &amp; ML Engineer</span>
+      <span>Lorena Melo — Data Scientist &amp; AI Engineer</span>
       <span>lorenamelos.github.io</span>
     </div>
   </section>
